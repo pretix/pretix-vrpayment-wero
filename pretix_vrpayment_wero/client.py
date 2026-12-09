@@ -1,9 +1,9 @@
-import re
 from typing import Any, Dict, List, Literal, Optional
 
 import hashlib
 import json
 import logging
+import re
 import requests
 import uuid
 from dataclasses import dataclass
@@ -593,7 +593,9 @@ class WeroClient:
             "transactionDetails": {
                 "transactionId": order_payment_id[-64:],
                 "returnUrl": return_url,
-                "transactionDescription": re.sub(r"[^\w .,'\"%€_°&()+/#:-]", "", description)[:128],
+                "transactionDescription": re.sub(
+                    r"[^\w .,'\"%€_°&()+/#:-]", "", description
+                )[:128],
             },
         }
         resp = self.post(None, None, body)
@@ -617,7 +619,9 @@ class WeroClient:
                 "amount": str(amount),
             },
             "refundReason": "OTHER",
-            "transactionDescription": re.sub(r"[^a-zA-Z0-9/?:().,'+\-\s]", "", description)[:255],
+            "transactionDescription": re.sub(
+                r"[^a-zA-Z0-9/?:().,'+\-\s]", "", description
+            )[:255],
         }
         resp = self.post("refunds", wero_id, body)
         payload = json.loads(resp.text, parse_float=Decimal)
